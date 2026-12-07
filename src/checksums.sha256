@@ -49,8 +49,8 @@ b23aa1be5b74629ad624fd01365c0e4df6d8878473983f337349433ef349c1f7  php-8.4.28.tar
 # https://www.openssl.org/source/old/1.0.2/openssl-1.0.2u.tar.gz
 ecd0c6ffb493dd06707d38b14bb4d8c2288bb7033735606569d8f90f89669d16  openssl-1.0.2u.tar.gz
 
-# https://www.openssl.org/source/openssl-3.5.5.tar.gz
-b28c91532a8b65a1f983b4c28b7488174e4a01008e29ce8e69bd789f28bc2a89  openssl-3.5.5.tar.gz
+# https://www.openssl.org/source/openssl-3.5.10.tar.gz
+809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03  openssl-3.5.10.tar.gz
 
 # https://getcomposer.org/download/2.2.30/composer.phar
 8c2b4478b64f8f7cdf1574838fdb0033b29049ca821dad452db7a3dcfcdbffc2  composer-2.2.30.phar
