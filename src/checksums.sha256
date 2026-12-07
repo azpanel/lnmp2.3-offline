@@ -5,8 +5,8 @@
 # Additional dependency hashes below were computed from their upstream release archives.
 # Format: sha256sum -c checksums.sha256
 
-# https://nginx.org/download/nginx-1.31.8.tar.gz
-0652b760b3b772d2ec17b47c2fc15d9a95e6fe35cd5b877eadc1a62d9bc75af1  nginx-1.31.8.tar.gz
+# https://nginx.org/download/nginx-1.31.10.tar.gz
+a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3  nginx-1.31.10.tar.gz
 # https://museum.php.net/php5/php-5.2.17.tar.bz2
 e81beb13ec242ab700e56f366e9da52fd6cf18961d155b23304ca870e53f116c  php-5.2.17.tar.bz2
 # https://museum.php.net/php5/php-5.3.29.tar.bz2
