@@ -52,11 +52,11 @@ ecd0c6ffb493dd06707d38b14bb4d8c2288bb7033735606569d8f90f89669d16  openssl-1.0.2u
 # https://www.openssl.org/source/openssl-3.5.10.tar.gz
 809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03  openssl-3.5.10.tar.gz
 
-# https://getcomposer.org/download/2.2.30/composer.phar
-8c2b4478b64f8f7cdf1574838fdb0033b29049ca821dad452db7a3dcfcdbffc2  composer-2.2.30.phar
+# https://getcomposer.org/download/2.2.33/composer.phar
+3f0f2015a715f39cf0d8f9fd14ff5f9c675d965bd042301ea18b20b95f565423  composer-2.2.33.phar
 
-# https://getcomposer.org/download/2.10.3/composer.phar
-7a2d379d5b8ffdaa028580ef26494c36d2feef4b178d3dd1473a4dbc5e17c8d6  composer-2.10.3.phar
+# https://getcomposer.org/download/2.11.3/composer.phar
+04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec  composer-2.11.3.phar
 
 # https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz
 8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313  libiconv-1.17.tar.gz
