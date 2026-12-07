@@ -682,17 +682,6 @@ Install_Curl()
     Remove_Error_Libcurl
 }
 
-Install_Pcre()
-{
-    if ! command -v pcre-config >/dev/null 2>&1 || pcre-config --version | grep -vEqi '^8.'; then
-        Echo_Blue "[+] Installing ${Pcre_Ver}"
-        cd ${cur_dir}/src
-        Download_Files "https://downloads.sourceforge.net/project/pcre/pcre/${Pcre_Ver#pcre-}/${Pcre_Ver}.tar.bz2" "${Pcre_Ver}.tar.bz2" || exit 1
-        Tar_Cd ${Pcre_Ver}.tar.bz2
-        Nginx_With_Pcre="--with-pcre=${cur_dir}/src/${Pcre_Ver} --with-pcre-jit"
-    fi
-}
-
 Install_Jemalloc()
 {
     Echo_Blue "[+] Installing ${Jemalloc_Ver}"

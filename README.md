@@ -85,6 +85,8 @@ LNMP 2.2 默认选择 MySQL 8.4.13.1 LTS 与 PHP 8.3，可选 PHP 8.4/8.5、Mari
 
 MySQL 8.4.13.1 的通用二进制包适用于 x86_64 和 aarch64，并要求 glibc 2.28 或更新版本。其余环境会选择源码路径，源码构建需满足 MySQL 的编译器、CMake 和 OpenSSL 要求。
 
+Nginx 1.21.5 及更新版本使用随包提供的 PCRE2 10.49，并启用 JIT。手动升级到更早的 Nginx 版本时，使用兼容的 PCRE 8.45。
+
 SSL 模板默认启用 TLSv1.2/TLSv1.3；下载流程默认校验证书，并支持通过 [src/checksums.sha256](src/checksums.sha256) 增加 SHA256 校验。各批次换源对比、兼容性和验证范围见文末的[评估记录](#下载源与-sha256-评估记录)。
 
 ### 无人值守安装
@@ -414,7 +416,7 @@ FreeType 2.13.0 主源下载或校验失败时，会清理失败文件并尝试 
 | ICU4C 60.3 | [官方 GitHub Release](https://github.com/unicode-org/icu/releases/tag/release-60-3) |
 | libzip 1.3.2 | [libzip 官方下载](https://libzip.org/download/) |
 
-除 ICU 的顶层目录为 icu、构建入口为 icu/source/configure 外，其余包均使用原有的“项目名-版本”目录；OpenSSL 使用 config，其余使用 configure。ICU、jemalloc、gperftools 选用正式发布附件，保留现有流程所需的生成文件，未使用 GitHub 自动生成的源码快照。PCRE 的完整安装、单独安装 Nginx 和 Lua 模块下载入口均已更新，其他依赖下载入口也在下载或校验失败时终止。
+除 ICU 的顶层目录为 icu、构建入口为 icu/source/configure 外，其余包均使用原有的“项目名-版本”目录；OpenSSL 使用 config，其余使用 configure。ICU、jemalloc、gperftools 选用正式发布附件，保留现有流程所需的生成文件，未使用 GitHub 自动生成的源码快照。当时更新了 PCRE 的相关下载入口，当前 Nginx 的依赖选择见上方版本配置。其他依赖下载入口也在下载或校验失败时终止。
 
 本批新增 10 条 SHA256，OpenSSL 1.0.2u 复用已存在且与上游相符的条目。已验证 13 处下载调用展开后的地址、失败中止行为、11 个发布包的 SHA256 和构建入口，以及错误缓存的拒绝与删除。归档逐字节一致，换源不会引入源码或目录结构导致的编译差异；本批未逐项重新编译这 11 个依赖，也未执行完整 LNMP 安装，原有编译器与系统依赖要求仍适用。
 

@@ -1,5 +1,26 @@
 #!/usr/bin/env bash
 
+Install_Nginx_Pcre()
+{
+    local version=${1}
+    local package=${Pcre2_Ver}
+    local url="https://github.com/PCRE2Project/pcre2/releases/download/${package}/${package}.tar.bz2"
+
+    # Nginx releases before 1.21.5 only support PCRE1.
+    if "${cur_dir}/include/version_compare" "${version}" 1.21.5 '<'; then
+        package=${Pcre_Ver}
+        url="https://downloads.sourceforge.net/project/pcre/pcre/${package#pcre-}/${package}.tar.bz2"
+    fi
+
+    Echo_Blue "[+] Preparing ${package} for Nginx"
+    (
+        cd "${cur_dir}/src" || exit 1
+        Download_Files "${url}" "${package}.tar.bz2" || exit 1
+        tar -xjf "${package}.tar.bz2"
+    ) || return 1
+    Nginx_With_Pcre="--with-pcre=${cur_dir}/src/${package} --with-pcre-jit"
+}
+
 Install_Nginx_Openssl()
 {
     if [ "${Enable_Nginx_Openssl}" = 'y' ]; then
@@ -71,19 +92,7 @@ EOF
         make install PREFIX=/usr/local/nginx
         cd -
 
-        Nginx_Ver_Com=$(${cur_dir}/include/version_compare 1.21.5 ${Nginx_Version})
-        if [[  "${Nginx_Ver_Com}" == "1" ]]; then
-            Nginx_Module_Lua="--with-ld-opt=-Wl,-rpath,/usr/local/luajit/lib --add-module=${cur_dir}/src/${LuaNginxModule} --add-module=${cur_dir}/src/${NgxDevelKit}"
-        else
-            if [ "${Nginx_With_Pcre}" = "" ]; then
-                Nginx_Module_Lua="--with-ld-opt=-Wl,-rpath,/usr/local/luajit/lib --add-module=${cur_dir}/src/${LuaNginxModule} --add-module=${cur_dir}/src/${NgxDevelKit} --with-pcre=${cur_dir}/src/${Pcre_Ver} --with-pcre-jit"
-                cd ${cur_dir}/src
-                Download_Files "https://downloads.sourceforge.net/project/pcre/pcre/${Pcre_Ver#pcre-}/${Pcre_Ver}.tar.bz2" "${Pcre_Ver}.tar.bz2" || exit 1
-                Tar_Cd ${Pcre_Ver}.tar.bz2
-            else
-                Nginx_Module_Lua="--with-ld-opt=-Wl,-rpath,/usr/local/luajit/lib --add-module=${cur_dir}/src/${LuaNginxModule} --add-module=${cur_dir}/src/${NgxDevelKit}"
-            fi
-        fi
+        Nginx_Module_Lua="--with-ld-opt=-Wl,-rpath,/usr/local/luajit/lib --add-module=${cur_dir}/src/${LuaNginxModule} --add-module=${cur_dir}/src/${NgxDevelKit}"
     fi
 }
 
@@ -106,6 +115,8 @@ Install_Nginx()
     useradd -s /sbin/nologin -g www www
 
     cd ${cur_dir}/src
+    Nginx_Version=${Nginx_Ver#nginx-}
+    Install_Nginx_Pcre "${Nginx_Version}" || exit 1
     Install_Nginx_Openssl
     Install_Nginx_Lua
     Install_Ngx_FancyIndex
@@ -119,9 +130,9 @@ Install_Nginx()
     fi
     Nginx_Ver_Com=$(${cur_dir}/include/version_compare 1.9.4 ${Nginx_Version})
     if [[ "${Nginx_Ver_Com}" == "0" ||  "${Nginx_Ver_Com}" == "1" ]]; then
-        ./configure --user=www --group=www --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_spdy_module --with-http_gzip_static_module --with-ipv6 --with-http_sub_module --with-http_realip_module ${Nginx_With_Openssl} ${Nginx_With_Pcre} ${Nginx_Module_Lua} ${NginxMAOpt} ${Ngx_FancyIndex} ${Nginx_Modules_Options}
+        ./configure --user=www --group=www --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_spdy_module --with-http_gzip_static_module --with-ipv6 --with-http_sub_module --with-http_realip_module ${Nginx_With_Openssl} ${Nginx_With_Pcre} ${Nginx_Module_Lua} ${NginxMAOpt} ${Ngx_FancyIndex} ${Nginx_Modules_Options} || exit 1
     else
-        ./configure --user=www --group=www --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_v2_module --with-http_v3_module --with-http_gzip_static_module --with-http_sub_module --with-stream --with-stream_ssl_module --with-stream_ssl_preread_module --with-http_realip_module ${Nginx_With_Openssl} ${Nginx_With_Pcre} ${Nginx_Module_Lua} ${NginxMAOpt} ${Ngx_FancyIndex} ${Nginx_Modules_Options}
+        ./configure --user=www --group=www --prefix=/usr/local/nginx --with-http_stub_status_module --with-http_ssl_module --with-http_v2_module --with-http_v3_module --with-http_gzip_static_module --with-http_sub_module --with-stream --with-stream_ssl_module --with-stream_ssl_preread_module --with-http_realip_module ${Nginx_With_Openssl} ${Nginx_With_Pcre} ${Nginx_Module_Lua} ${NginxMAOpt} ${Ngx_FancyIndex} ${Nginx_Modules_Options} || exit 1
     fi
     Make_Install
     cd ../
