@@ -161,3 +161,22 @@ e22c0bb032fde08f53de9ffbc5a128233041d9f33b5de022c0978a2149885f82  libmemcached-1
 
 # https://pecl.php.net/get/imagick-3.7.0.tgz
 5a364354109029d224bcbb2e82e15b248be9b641227f45e63425c06531792d3e  imagick-3.7.0.tgz
+
+# MariaDB release archive checksums match upstream SHA256 manifests.
+# https://downloads.mariadb.org/rest-api/mariadb/10.11.20/mariadb-10.11.20.tar.gz
+ac5c003f725950a4cbf9829bd9b191b73f8ab0f2630d6dbc6292fc5244d3c7cb  mariadb-10.11.20.tar.gz
+
+# https://downloads.mariadb.org/rest-api/mariadb/10.11.20/mariadb-10.11.20-linux-systemd-x86_64.tar.gz
+3e28539f79de3ca9df72f4a4b93f9092eb4f05a9648391ddf37c44fb4ed84727  mariadb-10.11.20-linux-systemd-x86_64.tar.gz
+
+# https://downloads.mariadb.org/rest-api/mariadb/11.4.14/mariadb-11.4.14.tar.gz
+5295025835da449871518606f50c1134047df978e43939e4553737dd078e1261  mariadb-11.4.14.tar.gz
+
+# https://downloads.mariadb.org/rest-api/mariadb/11.4.14/mariadb-11.4.14-linux-systemd-x86_64.tar.gz
+6fa13ea11d07a53ae4795c8c3736dc5aa99c2ef22ece754cff07363dc1faba0d  mariadb-11.4.14-linux-systemd-x86_64.tar.gz
+
+# https://downloads.mariadb.org/rest-api/mariadb/11.8.10/mariadb-11.8.10.tar.gz
+77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117  mariadb-11.8.10.tar.gz
+
+# https://downloads.mariadb.org/rest-api/mariadb/11.8.10/mariadb-11.8.10-linux-systemd-x86_64.tar.gz
+15ca40274597af84fa8f89f8248b37740c5a712c003df80b4c7b32a4486e2027  mariadb-11.8.10-linux-systemd-x86_64.tar.gz

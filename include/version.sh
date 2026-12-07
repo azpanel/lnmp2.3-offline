@@ -48,13 +48,13 @@ elif [ "${DBSelect}" = "8" ]; then
 elif [ "${DBSelect}" = "9" ]; then
     Mariadb_Ver='mariadb-10.6.25'
 elif [ "${DBSelect}" = "10" ]; then
-    Mariadb_Ver='mariadb-10.11.16'
+    Mariadb_Ver='mariadb-10.11.20'
 elif [ "${DBSelect}" = "11" ]; then
     Mysql_Ver='mysql-8.4.8'
 elif [ "${DBSelect}" = "12" ]; then
-    Mariadb_Ver='mariadb-11.4.10'
+    Mariadb_Ver='mariadb-11.4.14'
 elif [ "${DBSelect}" = "13" ]; then
-    Mariadb_Ver='mariadb-11.8.6'
+    Mariadb_Ver='mariadb-11.8.10'
 fi
 if [ "${PHPSelect}" = "1" ]; then
     Php_Ver='php-5.2.17'

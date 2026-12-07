@@ -45,7 +45,7 @@ Upgrade_MariaDB()
         exit 1
     fi
 
-    if echo "${mariadb_version}" | grep -Eqi '^10.6.';then
+    if [[ "${mariadb_version}" =~ ^(10\.6|10\.11|11\.4|11\.8)\. ]]; then
         if [[ "${DB_ARCH}" = "x86_64" ]]; then
             read -p "Using Generic Binaries [y/n]: " Bin
             case "${Bin}" in
@@ -130,6 +130,7 @@ Upgrade_MariaDB()
         MariaDB_FileName="mariadb-${mariadb_version}"
     fi
     if [ -s ${MariaDB_FileName}.tar.gz ]; then
+        Verify_Download_File "${MariaDB_FileName}.tar.gz" || exit 1
         echo "${MariaDB_FileName}.tar.gz [found]"
     else
         echo "Notice: ${MariaDB_FileName}.tar.gz not found!!!download now......"
