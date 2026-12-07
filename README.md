@@ -81,7 +81,9 @@ cd lnmp2.2
 
 ### 版本与默认配置
 
-LNMP 2.2 默认选择 MySQL 8.4 LTS 与 PHP 8.3，可选 PHP 8.4/8.5、MariaDB 11.4/11.8 LTS、OpenSSL 3.x、Nginx 1.31.10、Apache 2.4.67、phpMyAdmin 5.2.3 等版本。
+LNMP 2.2 默认选择 MySQL 8.4.13.1 LTS 与 PHP 8.3，可选 PHP 8.4/8.5、MariaDB 11.4/11.8 LTS、OpenSSL 3.x、Nginx 1.31.10、Apache 2.4.67、phpMyAdmin 5.2.3 等版本。
+
+MySQL 8.4.13.1 的通用二进制包适用于 x86_64 和 aarch64，并要求 glibc 2.28 或更新版本。其余环境会选择源码路径，源码构建需满足 MySQL 的编译器、CMake 和 OpenSSL 要求。
 
 SSL 模板默认启用 TLSv1.2/TLSv1.3；下载流程默认校验证书，并支持通过 [src/checksums.sha256](src/checksums.sha256) 增加 SHA256 校验。各批次换源对比、兼容性和验证范围见文末的[评估记录](#下载源与-sha256-评估记录)。
 

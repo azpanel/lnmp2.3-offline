@@ -604,16 +604,18 @@ Upgrade_MySQL84()
 {
     if [ "${Bin}" = "y" ]; then
         Echo_Blue "Starting upgrade MySQL ${mysql_version} Using Generic Binaries..."
-        Tar_Cd ${mysql_src}
-        mkdir /usr/local/mysql
-        mv mysql-${mysql_version}-linux-glibc2.17-${DB_ARCH}/* /usr/local/mysql/
+        Prepare_MySQL84_Binary "${mysql_src}" || exit 1
+        Backup_MySQL
+        mkdir /usr/local/mysql || exit 1
+        mv "${mysql_src%.tar.xz}/"* /usr/local/mysql/ || exit 1
     else
         Echo_Blue "Starting upgrade MySQL ${mysql_version} Using Source code..."
         Tar_Cd ${mysql_src} mysql-${mysql_version}
-        Install_Boost
-        mkdir build && cd build
-        cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local/mysql -DSYSCONFDIR=/etc -DWITH_MYISAM_STORAGE_ENGINE=1 -DWITH_INNOBASE_STORAGE_ENGINE=1 -DWITH_PARTITION_STORAGE_ENGINE=1 -DWITH_FEDERATED_STORAGE_ENGINE=1 -DEXTRA_CHARSETS=all -DDEFAULT_CHARSET=utf8mb4 -DDEFAULT_COLLATION=utf8mb4_general_ci -DWITH_EMBEDDED_SERVER=1 -DENABLED_LOCAL_INFILE=1 ${MySQL_WITH_BOOST}
-        Make_Install
+        mkdir -p build && cd build || exit 1
+        cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local/mysql -DSYSCONFDIR=/etc -DWITH_MYISAM_STORAGE_ENGINE=1 -DWITH_INNOBASE_STORAGE_ENGINE=1 -DWITH_PARTITION_STORAGE_ENGINE=1 -DWITH_FEDERATED_STORAGE_ENGINE=1 -DEXTRA_CHARSETS=all -DDEFAULT_CHARSET=utf8mb4 -DDEFAULT_COLLATION=utf8mb4_general_ci -DWITH_EMBEDDED_SERVER=1 -DENABLED_LOCAL_INFILE=1 || exit 1
+        cmake --build . --parallel "$(nproc)" || exit 1
+        Backup_MySQL
+        cmake --install . || exit 1
     fi
 
     groupadd mysql
@@ -770,6 +772,11 @@ Upgrade_MySQL()
         exit 1
     fi
 
+    local mysql84_glibc="2.17"
+    if [[ "${mysql_version}" =~ ^8\.4\.([0-9]+)(\.[0-9]+)?$ ]] && (( 10#${BASH_REMATCH[1]} >= 11 )); then
+        mysql84_glibc="2.28"
+    fi
+
     if [[ "${DB_ARCH}" = "x86_64" || "${DB_ARCH}" = "i686" ]] && echo "${mysql_version}" | grep -Eqi '^5.[5-7].';then
         read -p "Using Generic Binaries [y/n]: " Bin
         case "${Bin}" in
@@ -803,6 +810,11 @@ Upgrade_MySQL()
             ;;
         esac
     else
+        Bin="n"
+    fi
+
+    if [[ "${mysql_version}" == 8.4.* && "${Bin}" = "y" ]] && ! Can_Use_MySQL84_Binary "${mysql84_glibc}"; then
+        echo "MySQL 8.4 generic binaries require x86_64 or aarch64 and glibc ${mysql84_glibc} or newer. Using source."
         Bin="n"
     fi
 
@@ -853,7 +865,7 @@ Upgrade_MySQL()
         [[ "${DB_ARCH}" = "aarch64" ]] && mysql8_glibc_ver="2.17" || mysql8_glibc_ver="2.12"
         mysql_src="mysql-${mysql_version}-linux-glibc${mysql8_glibc_ver}-${DB_ARCH}.tar.xz"
     elif [[ "${Bin}" = "y" && "${mysql_short_version}" = "8.4" ]]; then
-        mysql_src="mysql-${mysql_version}-linux-glibc2.17-${DB_ARCH}.tar.xz"
+        mysql_src="mysql-${mysql_version}-linux-glibc${mysql84_glibc}-${DB_ARCH}.tar.xz"
     elif [[ "${Bin}" = "y" && "${mysql_short_version}" =~ ^5.[5-7]$ ]]; then
         mysql_src="mysql-${mysql_version}-linux-glibc2.12-${DB_ARCH}.tar.gz"
     else
@@ -864,9 +876,10 @@ Upgrade_MySQL()
         fi
     fi
     if [ -s "${mysql_src}" ]; then
+        Verify_Download_File "${mysql_src}" || exit 1
         echo "${mysql_src} [found]"
     else
-        Download_Files http://cdn.mysql.com/Downloads/MySQL-${mysql_short_version}/${mysql_src} ${mysql_src}
+        Download_Files https://cdn.mysql.com/Downloads/MySQL-${mysql_short_version}/${mysql_src} ${mysql_src}
         if [ $? -eq 0 ]; then
             echo "Download ${mysql_src} successfully!"
         else
@@ -887,7 +900,9 @@ Upgrade_MySQL()
     fi
     echo "============================check files=================================="
 
-    Backup_MySQL
+    if [ "${mysql_short_version}" != "8.4" ]; then
+        Backup_MySQL
+    fi
     if [ "${mysql_short_version}" = "5.1" ]; then
         Upgrade_MySQL51
     elif [ "${mysql_short_version}" = "5.5" ]; then

@@ -180,3 +180,13 @@ ac5c003f725950a4cbf9829bd9b191b73f8ab0f2630d6dbc6292fc5244d3c7cb  mariadb-10.11.
 
 # https://downloads.mariadb.org/rest-api/mariadb/11.8.10/mariadb-11.8.10-linux-systemd-x86_64.tar.gz
 15ca40274597af84fa8f89f8248b37740c5a712c003df80b4c7b32a4486e2027  mariadb-11.8.10-linux-systemd-x86_64.tar.gz
+
+# MySQL hashes computed from the official HTTPS release archives.
+# https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1.tar.gz
+e4b78afe83375e672f674662725049e17db17db2fb18060c64933e54e1ec6502  mysql-8.4.13.1.tar.gz
+
+# https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-linux-glibc2.28-x86_64.tar.xz
+cd7a682ff3a42d41783d7df26e820e290a1a9b832d263e0ec446ae96bc7eb03d  mysql-8.4.13.1-linux-glibc2.28-x86_64.tar.xz
+
+# https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-linux-glibc2.28-aarch64.tar.xz
+ac92df293a881d88e01402e16a1d512cde8f22fbb087ecf2a2a610355e04dc03  mysql-8.4.13.1-linux-glibc2.28-aarch64.tar.xz

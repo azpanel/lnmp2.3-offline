@@ -3,7 +3,7 @@
 # Resolve once while sourcing: downloads also run from src/ and standalone tools/.
 LNMP_Package_Dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 
-DB_Info=('MySQL 5.1.73' 'MySQL 5.5.62' 'MySQL 5.6.51' 'MySQL 5.7.44' 'MySQL 8.0.46' 'MariaDB 5.5.68' 'MariaDB 10.4.33' 'MariaDB 10.5.24' 'MariaDB 10.6.25' 'MariaDB 10.11.20' 'MySQL 8.4.8 LTS' 'MariaDB 11.4.14 LTS' 'MariaDB 11.8.10 LTS')
+DB_Info=('MySQL 5.1.73' 'MySQL 5.5.62' 'MySQL 5.6.51' 'MySQL 5.7.44' 'MySQL 8.0.46' 'MariaDB 5.5.68' 'MariaDB 10.4.33' 'MariaDB 10.5.24' 'MariaDB 10.6.25' 'MariaDB 10.11.20' 'MySQL 8.4.13.1 LTS' 'MariaDB 11.4.14 LTS' 'MariaDB 11.8.10 LTS')
 PHP_Info=('PHP 5.2.17' 'PHP 5.3.29' 'PHP 5.4.45' 'PHP 5.5.38' 'PHP 5.6.40' 'PHP 7.0.33' 'PHP 7.1.33' 'PHP 7.2.34' 'PHP 7.3.33' 'PHP 7.4.33' 'PHP 8.0.30' 'PHP 8.1.34' 'PHP 8.2.36' 'PHP 8.3.37' 'PHP 8.4.28' 'PHP 8.5.13')
 Apache_Info=('Apache 2.2.34' 'Apache 2.4.67')
 
@@ -288,7 +288,7 @@ Database_Selection()
         ;;
     11)
         echo "You will install ${DB_Info[10]}"
-        if [[ "${DB_ARCH}" = "x86_64" || "${DB_ARCH}" = "i686" || "${DB_ARCH}" = "aarch64" ]]; then
+        if Can_Use_MySQL84_Binary 2.28; then
             if [ -z ${Bin} ]; then
                 read -p "Using Generic Binaries [y/n]: " Bin
             fi
@@ -312,6 +312,7 @@ Database_Selection()
                 ;;
             esac
         else
+            echo "MySQL 8.4 generic binaries require x86_64 or aarch64 and glibc 2.28 or newer. Using source."
             Bin="n"
         fi
         ;;
@@ -379,6 +380,9 @@ Database_Selection()
     *)
         echo "No input,You will install ${DB_Info[10]}"
         DBSelect="11"
+        if ! Can_Use_MySQL84_Binary 2.28; then
+            Bin="n"
+        fi
     esac
 
     if [ "${Bin}" != "y" ] && [[ "${DBSelect}" =~ ^(5|[7-9]|1[0-3])$ ]] && [ $(awk '/MemTotal/ {printf( "%d\n", $2 / 1024 )}' /proc/meminfo) -le 1024 ]; then
@@ -823,6 +827,47 @@ Get_OS_Bit()
         else
             ARCH='arm'
         fi
+    fi
+}
+
+Can_Use_MySQL84_Binary()
+{
+    local required_glibc=$1
+    local glibc_version
+    [[ "${DB_ARCH}" = "x86_64" || "${DB_ARCH}" = "aarch64" ]] || return 1
+    glibc_version=$(getconf GNU_LIBC_VERSION 2>/dev/null) || return 1
+    [[ "${glibc_version}" =~ ^glibc[[:space:]]+([0-9]+\.[0-9]+)$ ]] || return 1
+    glibc_version=${BASH_REMATCH[1]}
+    [[ "$(printf '%s\n' "${required_glibc}" "${glibc_version}" | sort -V | head -n 1)" = "${required_glibc}" ]]
+}
+
+Download_MySQL84()
+{
+    local archive="${Mysql_Ver}.tar.gz"
+    if [ "${Bin}" = "y" ]; then
+        archive="${Mysql_Ver}-linux-glibc2.28-${DB_ARCH}.tar.xz"
+    fi
+    Download_Files "https://cdn.mysql.com/Downloads/MySQL-8.4/${archive}" "${archive}" ||
+        Download_Files "https://cdn.mysql.com/archives/mysql-8.4/${archive}" "${archive}"
+}
+
+Prepare_MySQL84_Binary()
+{
+    local archive=$1
+    local directory=${archive%.tar.xz}
+    local aio_library
+
+    tar -xJf "${archive}" || return 1
+    # The generic binaries still request libaio.so.1 on 64-bit Debian systems.
+    if ! ldconfig -p | awk '$1 == "libaio.so.1" { found = 1 } END { exit !found }'; then
+        aio_library=$(ldconfig -p | awk '$1 == "libaio.so.1t64" { print $NF; exit }')
+        if [ -n "${aio_library}" ]; then
+            ln -sfn "${aio_library}" "${directory}/lib/private/libaio.so.1" || return 1
+        fi
+    fi
+    if ! "${directory}/bin/mysqld" --no-defaults --version; then
+        Echo_Red "MySQL 8.4 generic binaries cannot run on this host. Check the runtime libraries or select source installation."
+        return 1
     fi
 }
 
