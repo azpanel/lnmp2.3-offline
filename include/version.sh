@@ -82,13 +82,13 @@ elif [ "${PHPSelect}" = "11" ]; then
 elif [ "${PHPSelect}" = "12" ]; then
     Php_Ver='php-8.1.34'
 elif [ "${PHPSelect}" = "13" ]; then
-    Php_Ver='php-8.2.36'
+    Php_Ver='php-8.2.37'
 elif [ "${PHPSelect}" = "14" ]; then
-    Php_Ver='php-8.3.37'
+    Php_Ver='php-8.3.38'
 elif [ "${PHPSelect}" = "15" ]; then
-    Php_Ver='php-8.4.28'
+    Php_Ver='php-8.4.29'
 elif [ "${PHPSelect}" = "16" ]; then
-    Php_Ver='php-8.5.13'
+    Php_Ver='php-8.5.14'
 fi
 if [[ "${PHPSelect}" =~ ^[123]$ ]]; then
     PhpMyAdmin_Ver='phpMyAdmin-4.0.10.20-all-languages'
