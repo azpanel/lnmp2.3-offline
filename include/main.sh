@@ -4,7 +4,7 @@
 LNMP_Package_Dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 DB_Info=('MySQL 5.1.73' 'MySQL 5.5.62' 'MySQL 5.6.51' 'MySQL 5.7.44' 'MySQL 8.0.46' 'MariaDB 5.5.68' 'MariaDB 10.4.33' 'MariaDB 10.5.24' 'MariaDB 10.6.25' 'MariaDB 10.11.20' 'MySQL 8.4.13.1 LTS' 'MariaDB 11.4.14 LTS' 'MariaDB 11.8.10 LTS')
-PHP_Info=('PHP 5.2.17' 'PHP 5.3.29' 'PHP 5.4.45' 'PHP 5.5.38' 'PHP 5.6.40' 'PHP 7.0.33' 'PHP 7.1.33' 'PHP 7.2.34' 'PHP 7.3.33' 'PHP 7.4.33' 'PHP 8.0.30' 'PHP 8.1.34' 'PHP 8.2.37' 'PHP 8.3.38' 'PHP 8.4.29' 'PHP 8.5.14')
+PHP_Info=('PHP 5.2.17' 'PHP 5.3.29' 'PHP 5.4.45' 'PHP 5.5.38' 'PHP 5.6.40' 'PHP 7.0.33' 'PHP 7.1.33' 'PHP 7.2.34' 'PHP 7.3.33' 'PHP 7.4.33' 'PHP 8.0.30' 'PHP 8.1.34' 'PHP 8.2.37' 'PHP 8.3.38' 'PHP 8.4.29' 'PHP 8.5.14' 'PHP 8.6.1')
 Apache_Info=('Apache 2.2.34' 'Apache 2.4.67')
 
 Database_Selection()
@@ -463,7 +463,8 @@ PHP_Selection()
         echo "14: Install ${PHP_Info[13]} (Default)"
         echo "15: Install ${PHP_Info[14]}"
         echo "16: Install ${PHP_Info[15]}"
-        read -p "Enter your choice (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16): " PHPSelect
+        echo "17: Install ${PHP_Info[16]}"
+        read -p "Enter your choice (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17): " PHPSelect
     fi
 
     case "${PHPSelect}" in
@@ -518,6 +519,9 @@ PHP_Selection()
         ;;
     16)
         echo "You will install ${PHP_Info[15]}"
+        ;;
+    17)
+        echo "You will install ${PHP_Info[16]}"
         ;;
     *)
         echo "No input,You will install ${PHP_Info[13]}"
@@ -1249,7 +1253,7 @@ Check_CMPT()
             exit 1
         fi
     fi
-    if [[ "${PHPSelect}" =~ ^(10|1[1-6])$ ]]; then
+    if [[ "${PHPSelect}" =~ ^(10|1[1-7])$ ]]; then
         if echo "${Ubuntu_Version}" | grep -Eqi "^1[0-7]\." || echo "${Debian_Version}" | grep -Eqi "^[4-8]" || echo "${Raspbian_Version}" | grep -Eqi "^[4-8]" || echo "${CentOS_Version}" | grep -Eqi "^[4-6]"  || echo "${RHEL_Version}" | grep -Eqi "^[4-6]" || echo "${Fedora_Version}" | grep -Eqi "^2[0-3]"; then
             Echo_Red "PHP 7.4 and PHP 8.* please use latest linux distributions!"
             exit 1

@@ -34,7 +34,8 @@ Install_Multiplephp()
     echo "14: Install ${PHP_Info[13]}"
     echo "15: Install ${PHP_Info[14]}"
     echo "16: Install ${PHP_Info[15]}"
-    read -p "Enter your choice (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 or 16): " PHPSelect
+    echo "17: Install ${PHP_Info[16]}"
+    read -p "Enter your choice (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 or 17): " PHPSelect
 
     case "${PHPSelect}" in
     1)
@@ -106,6 +107,10 @@ Install_Multiplephp()
         echo "You will install ${PHP_Info[15]}"
         MPHP_Path='/usr/local/php8.5'
         ;;
+    17)
+        echo "You will install ${PHP_Info[16]}"
+        MPHP_Path='/usr/local/php8.6'
+        ;;
     *)
         echo "No enter,You Must enter one option."
         exit 1
@@ -155,6 +160,8 @@ Install_Multiplephp()
         Install_MPHP8.4 2>&1 | tee /root/install-mphp8.4.log
     elif [ "${PHPSelect}" = "16" ]; then
         Install_MPHP8.5 2>&1 | tee /root/install-mphp8.5.log
+    elif [ "${PHPSelect}" = "17" ]; then
+        Install_MPHP8.6 2>&1 | tee /root/install-mphp8.6.log
     fi
 }
 
@@ -1479,5 +1486,11 @@ Install_MPHP8.4()
 Install_MPHP8.5()
 {
     MPHP_Short_Ver="8.5"
+    Install_MPHP8x
+}
+
+Install_MPHP8.6()
+{
+    MPHP_Short_Ver="8.6"
     Install_MPHP8x
 }

@@ -1345,6 +1345,11 @@ Install_PHP_85()
     Install_PHP_83
 }
 
+Install_PHP_86()
+{
+    Install_PHP_83
+}
+
 LNMP_PHP_Opt()
 {
     if [[ ${MemTotal} -gt 1024 && ${MemTotal} -le 2048 ]]; then

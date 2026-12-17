@@ -1188,6 +1188,11 @@ Upgrade_PHP_85()
     Upgrade_PHP_83
 }
 
+Upgrade_PHP_86()
+{
+    Upgrade_PHP_83
+}
+
 Upgrade_PHP()
 {
     Start_Upgrade_PHP
@@ -1219,6 +1224,8 @@ Upgrade_PHP()
         Upgrade_PHP_84
     elif echo "${php_version}" | grep -Eqi '^8.5.';then
         Upgrade_PHP_85
+    elif echo "${php_version}" | grep -Eqi '^8.6.';then
+        Upgrade_PHP_86
     else
         Echo_Red "PHP version: ${php_version} is not supported."
         exit 1

@@ -163,6 +163,8 @@ Install_PHP()
         Install_PHP_84
     elif [ "${PHPSelect}" = "16" ]; then
         Install_PHP_85
+    elif [ "${PHPSelect}" = "17" ]; then
+        Install_PHP_86
     fi
     Clean_PHP_Src_Dir
 }
